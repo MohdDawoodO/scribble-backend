@@ -2,7 +2,9 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
+  Param,
   Post,
 } from '@nestjs/common';
 import { NotesService } from './notes.service.js';
@@ -40,5 +42,14 @@ export class NotesController {
     );
 
     return response;
+  }
+
+  @Delete(':id/delete') deleteNote(
+    @Session() session: UserSession,
+    @Param('id') id: number,
+  ) {
+    const response = this.notesService.deleteNote(session.user.id, id);
+
+    return response
   }
 }

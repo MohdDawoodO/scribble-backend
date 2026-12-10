@@ -47,3 +47,13 @@
 error: `{ error: string, cause?: string }`
 
 success: `{ success: "Note Created", note: { id: number, title: string, description?: string, color?: string } }`
+
+### Delete Note:
+
+**Route:** DELETE `{baseURL}/notes/:id/delete`
+
+**Response:**
+
+Error: `{ error: "Nite not found" }`
+
+Success: `{ success: "Note Deleted", note: { id: number, title: string, description?: string, color?: string } }`
