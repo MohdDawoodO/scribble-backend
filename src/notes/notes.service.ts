@@ -10,14 +10,6 @@ import { user, notes } from '../server/schema.js';
 @Injectable()
 export class NotesService {
   async getNotes(userID: string, limit: number) {
-    const dbUser = await db.query.user.findFirst({
-      where: eq(user.id, userID),
-    });
-
-    if (!dbUser) {
-      throw new NotFoundException('User not found');
-    }
-
     if (limit) {
       if (typeof limit !== 'number') {
         throw new BadRequestException({ error: 'Length must be a number.' });
@@ -28,7 +20,7 @@ export class NotesService {
       }
 
       const userNotes = await db.query.notes.findMany({
-        where: eq(notes.userID, dbUser.id),
+        where: eq(notes.userID, userID),
         columns: { userID: false },
         limit,
       });
@@ -40,7 +32,7 @@ export class NotesService {
     }
 
     const userNotes = await db.query.notes.findMany({
-      where: eq(notes.userID, dbUser.id),
+      where: eq(notes.userID, userID),
       columns: { userID: false },
     });
 
@@ -56,14 +48,6 @@ export class NotesService {
     description: string,
     color: string,
   ) {
-    const dbUser = await db.query.user.findFirst({
-      where: eq(user.id, userID),
-    });
-
-    if (!dbUser) {
-      throw new NotFoundException({ error: 'User not found' });
-    }
-
     if (color) {
       if (!color.match(/^[0-9a-f]{6}$/)) {
         throw new BadRequestException({
@@ -114,14 +98,6 @@ export class NotesService {
   }
 
   async deleteNote(userID: string, noteID: number) {
-    const dbUser = await db.query.user.findFirst({
-      where: eq(user.id, userID),
-    });
-
-    if (!dbUser) {
-      throw new NotFoundException({ error: 'User not found' });
-    }
-
     const existingNote = await db.query.notes.findFirst({
       where: and(eq(notes.id, noteID), eq(notes.userID, userID)),
     });
@@ -153,14 +129,6 @@ export class NotesService {
     description: string;
     color: string;
   }) {
-    const dbUser = await db.query.user.findFirst({
-      where: eq(user.id, userID),
-    });
-
-    if (!dbUser) {
-      throw new NotFoundException({ error: 'User not found' });
-    }
-
     const existingNote = await db.query.notes.findFirst({
       where: and(eq(notes.id, noteID), eq(notes.userID, userID)),
     });
@@ -194,14 +162,6 @@ export class NotesService {
   }
 
   async getSpecificNote(userID: string, noteID: number) {
-    const dbUser = await db.query.user.findFirst({
-      where: eq(user.id, userID),
-    });
-
-    if (!dbUser) {
-      throw new NotFoundException({ error: 'User not found' });
-    }
-
     const existingNote = await db.query.notes.findFirst({
       where: and(eq(notes.id, noteID), eq(notes.userID, userID)),
       columns: { userID: false },
