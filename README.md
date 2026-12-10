@@ -70,7 +70,7 @@ success: `{ success: "Note Created", note: { id: number, title: string, descript
 error: `{ error: string, cause?: string }` OR
 `{ error: "Invalid color", hint: "Only hex code is allowed. Don't include the hashtag" }`
 
-success: `{ success: "Note Deleted", deletedNoteID: number }`
+success: `{ success: "Note Updated", updatedNote: { id: number, title: string, description: string, color: string } }`
 
 ### Delete Note:
 
@@ -80,7 +80,7 @@ success: `{ success: "Note Deleted", deletedNoteID: number }`
 
 error: `{ error: "Note not found" }`
 
-success: `{ success: "Note Deleted", note: { id: number, title: string, description: string, color: string } }`
+success: `{ success: "Note Deleted", deletedNoteID: number }`
 
 ## Tasks:
 
@@ -109,3 +109,27 @@ success: `{ success: "Task Created", note: { id: number, task: string, completed
 **Route:** GET `{baseURL}/tasks/:id`
 
 **Response:** `{ task: { id: number, task: string, completed: boolean }, success: 'Task Found' }`
+
+### Edit Task:
+
+**Route:** PATCH `{baseURL}/tasks/:id/update`
+
+**Body:** `{ task: string }`
+
+**Response:**
+
+error: `{ error: string }`
+
+success: `{ success: "Task Updated", updatedTask: { id: number, task: string, completed: boolean } }`
+
+### Complete Task:
+
+**Route:** PATCH `{baseURL}/tasks/:id/complete`
+
+**Body:** `{ completed: boolean }`
+
+**Response:**
+
+error: `{ error: string }`
+
+success: `{ success: "Task Updated", updatedTask: { id: number, task: string, completed: boolean } }`

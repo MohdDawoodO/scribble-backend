@@ -4,6 +4,7 @@ import {
   Controller,
   Get,
   Param,
+  Patch,
   Post,
   Query,
 } from '@nestjs/common';
@@ -40,5 +41,32 @@ export class TasksController {
     @Param('id') id: number,
   ) {
     return await this.tasksService.getSpecificTask(session.user.id, id);
+  }
+
+  @Patch(':id/update') async updateTask(
+    @Session() session: UserSession,
+    @Param('id') id: number,
+    @Body() updateTaskDto: TaskDto,
+  ) {
+    if (!updateTaskDto || !updateTaskDto.task) {
+      throw new BadRequestException({
+        error: 'Missing Required Fields',
+      });
+    }
+
+    const { task } = updateTaskDto;
+
+    return await this.tasksService.editTask({
+      task,
+      userID: session.user.id,
+      noteID: id,
+    });
+  }
+
+  @Patch(':id/complete') async completeTask(
+    @Session() session: UserSession,
+    @Param('id') id: number,
+  ) {
+    return await this.tasksService.completeTask(session.user.id, id);
   }
 }

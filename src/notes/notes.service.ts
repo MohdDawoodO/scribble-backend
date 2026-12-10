@@ -160,7 +160,7 @@ export class NotesService {
         color: notes.color,
       });
 
-    return { note: updatedNote, success: 'Note Updated' };
+    return { updatedNote: updatedNote, success: 'Note Updated' };
   }
 
   async getSpecificNote(userID: string, noteID: number) {

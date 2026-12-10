@@ -74,4 +74,60 @@ export class TasksService {
 
     return { task: existingTask, success: 'Task Found' };
   }
+
+  async editTask({
+    noteID,
+    userID,
+    task,
+  }: {
+    userID: string;
+    noteID: number;
+    task: string;
+  }) {
+    const existingTask = await db.query.tasks.findFirst({
+      where: and(eq(tasks.id, noteID), eq(tasks.userID, userID)),
+    });
+
+    if (!existingTask) {
+      throw new NotFoundException({ error: 'Task not found' });
+    }
+
+    const [updatedTask] = await db
+      .update(tasks)
+      .set({
+        task: task,
+      })
+      .where(eq(notes.id, noteID))
+      .returning({
+        id: tasks.id,
+        task: tasks.task,
+        completed: tasks.completed,
+      });
+
+    return { updatedTask: updatedTask, success: 'Task Updated' };
+  }
+
+  async completeTask(userID: string, taskID: number) {
+    const existingTask = await db.query.tasks.findFirst({
+      where: and(eq(tasks.id, taskID), eq(tasks.userID, userID)),
+    });
+
+    if (!existingTask) {
+      throw new NotFoundException({ error: 'Task not found' });
+    }
+
+    const [updatedTask] = await db
+      .update(tasks)
+      .set({
+        completed: !existingTask.completed,
+      })
+      .where(eq(tasks.id, taskID))
+      .returning({
+        id: tasks.id,
+        task: tasks.task,
+        completed: tasks.completed,
+      });
+
+    return { updatedTask: updatedTask, success: 'Task Updated' };
+  }
 }
