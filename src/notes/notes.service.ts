@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { db } from '../server/index.js';
 import { and, eq } from 'drizzle-orm';
-import { user, notes } from '../server/schema.js';
+import { notes } from '../server/schema.js';
 
 @Injectable()
 export class NotesService {

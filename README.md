@@ -32,6 +32,19 @@
 
 ## Notes:
 
+### Create Note:
+
+**Route**: POST `{baseURL}/notes/create`
+
+**Body:** `{ note: { id: number, title: string, description: string, color: string } }`
+
+**Response:**
+
+error: `{ error: string, cause?: string }` OR
+`{ error: "Invalid color", hint: "Only hex code is allowed. Don't include the hashtag" }`
+
+success: `{ success: "Note Created", note: { id: number, title: string, description?: string, color?: string } }`
+
 ### Get Notes:
 
 **Route**: GET `{baseURL}/notes`
@@ -45,19 +58,6 @@
 **Route:** GET `{baseURL}/notes/:id`
 
 **Response:** `{ note: { id: number, title: string, description: string, color: string }, success: 'Note Found' }`
-
-### Create Notes:
-
-**Route**: POST `{baseURL}/notes/create`
-
-**Body:** `{ note: { id: number, title: string, description: string, color: string }, success: "Note Created!" }`
-
-**Response:**
-
-error: `{ error: string, cause?: string }` OR
-`{ error: "Invalid color", hint: "Only hex code is allowed. Don't include the hashtag" }`
-
-success: `{ success: "Note Created", note: { id: number, title: string, description?: string, color?: string } }`
 
 ### Edit Note:
 
@@ -84,10 +84,28 @@ success: `{ success: "Note Deleted", note: { id: number, title: string, descript
 
 ## Tasks:
 
-### Get Notes:
+### Create Note:
+
+**Route**: POST `{baseURL}/tasks/create`
+
+**Body:** `{ task: { id: number, task: string, completed: boolean } }`
+
+**Response:**
+
+error: `{ error: string, cause?: string }`
+
+success: `{ success: "Task Created", note: { id: number, task: string, completed: boolean } }`
+
+### Get Tasks:
 
 **Route**: GET `{baseURL}/tasks`
 
 **Response:**: `{ tasks: { id: number, task: string, completed: boolean }[], length:number }`
 
 **Query:** `limit: number`: sets limit for the length of tasks.
+
+### Get Specific Task:
+
+**Route:** GET `{baseURL}/tasks/:id`
+
+**Response:** `{ task: { id: number, task: string, completed: boolean }, success: 'Task Found' }`

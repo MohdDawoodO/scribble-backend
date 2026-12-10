@@ -1,10 +1,32 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { db } from '../server/index.js';
-import { eq } from 'drizzle-orm';
-import { tasks } from '../server/schema.js';
+import { and, eq } from 'drizzle-orm';
+import { notes, tasks } from '../server/schema.js';
 
 @Injectable()
 export class TasksService {
+  async createTask(userID: string, task: string) {
+    const [createdTask] = await db
+      .insert(tasks)
+      .values({
+        userID,
+        task,
+      })
+      .returning({
+        id: tasks.id,
+        tasks: tasks.task,
+      });
+
+    return {
+      task: createdTask,
+      success: 'Task Created!',
+    };
+  }
+
   async getTasks(userID: string, limit: number) {
     if (limit) {
       if (typeof limit !== 'number') {
@@ -38,5 +60,18 @@ export class TasksService {
       tasks: userTasks || [],
       length: userTasks.length || 0,
     };
+  }
+
+  async getSpecificTask(userID: string, taskID: number) {
+    const existingTask = await db.query.tasks.findFirst({
+      where: and(eq(tasks.id, taskID), eq(tasks.userID, userID)),
+      columns: { userID: false },
+    });
+
+    if (!existingTask) {
+      throw new NotFoundException({ error: 'Task not found' });
+    }
+
+    return { task: existingTask, success: 'Task Found' };
   }
 }
