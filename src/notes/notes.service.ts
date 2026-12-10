@@ -22,6 +22,7 @@ export class NotesService {
       const userNotes = await db.query.notes.findMany({
         where: eq(notes.userID, userID),
         columns: { userID: false },
+        orderBy: (notes, { desc }) => [desc(notes.id)],
         limit,
       });
 
@@ -34,6 +35,7 @@ export class NotesService {
     const userNotes = await db.query.notes.findMany({
       where: eq(notes.userID, userID),
       columns: { userID: false },
+      orderBy: (notes, { desc }) => [desc(notes.id)],
     });
 
     return {

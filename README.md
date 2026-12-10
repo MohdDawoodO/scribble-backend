@@ -81,3 +81,13 @@ success: `{ success: "Note Deleted", deletedNoteID: number }`
 error: `{ error: "Note not found" }`
 
 success: `{ success: "Note Deleted", note: { id: number, title: string, description: string, color: string } }`
+
+## Tasks:
+
+### Get Notes:
+
+**Route**: GET `{baseURL}/tasks`
+
+**Response:**: `{ tasks: { id: number, task: string, completed: boolean }[], length:number }`
+
+**Query:** `limit: number`: sets limit for the length of tasks.

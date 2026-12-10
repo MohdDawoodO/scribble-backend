@@ -17,16 +17,8 @@ import { NotesDto } from './dto/notes.dto.js';
 export class NotesController {
   constructor(private notesService: NotesService) {}
 
-  @Get() async getNotes(
-    @Session() session: UserSession,
-    @Query('limit') limit: number,
-  ) {
-    const response = await this.notesService.getNotes(session.user.id, limit);
-
-    return response;
-  }
-
-  @Post('create') async createNote(
+  @Post('create')
+  async createNote(
     @Body() notesDto: NotesDto,
     @Session() session: UserSession,
   ) {
@@ -39,23 +31,27 @@ export class NotesController {
 
     const { title, description, color } = notesDto;
 
-    const response = await this.notesService.createNote(
+    return await this.notesService.createNote(
       session.user.id,
       title,
       description,
       color,
     );
-
-    return response;
   }
 
-  @Delete(':id/delete') async deleteNote(
+  @Get()
+  async getNotes(
+    @Session() session: UserSession,
+    @Query('limit') limit: number,
+  ) {
+    return await this.notesService.getNotes(session.user.id, limit);
+  }
+
+  @Get(':id') async getSpecificNote(
     @Session() session: UserSession,
     @Param('id') id: number,
   ) {
-    const response = await this.notesService.deleteNote(session.user.id, id);
-
-    return response;
+    return await this.notesService.getSpecificNote(session.user.id, id);
   }
 
   @Patch(':id/update') async updateNote(
@@ -71,26 +67,19 @@ export class NotesController {
 
     const { title, description, color } = notesDto;
 
-    const response = await this.notesService.editNote({
+    return await this.notesService.editNote({
       title,
       description,
       color,
       userID: session.user.id,
       noteID: id,
     });
-
-    return response;
   }
 
-  @Get(':id') async getSpecificNote(
+  @Delete(':id/delete') async deleteNote(
     @Session() session: UserSession,
     @Param('id') id: number,
   ) {
-    const response = await this.notesService.getSpecificNote(
-      session.user.id,
-      id,
-    );
-
-    return response
+    return await this.notesService.deleteNote(session.user.id, id);
   }
 }
