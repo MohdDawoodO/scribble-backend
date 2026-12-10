@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { AuthModule } from '@thallesp/nestjs-better-auth';
 import { auth } from './auth/auth.js';
 import { UserModule } from './user/user.module.js';
+import { NotesModule } from './notes/notes.module.js';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { UserModule } from './user/user.module.js';
     AuthModule.forRoot({ auth }),
     UserModule,
     AuthModule,
+    NotesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

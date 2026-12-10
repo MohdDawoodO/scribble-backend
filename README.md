@@ -29,3 +29,21 @@
 ### New Password:
 
 **Route:** Post `{baseURL}/api/auth/reset-password?token={token}`
+
+## Notes:
+
+### Get Notes:
+
+**Route**: GET `{baseURL}/notes`
+
+### Create Notes:
+
+**Route**: POST `{baseURL}/notes/create`
+
+**Body:** `{ title: string, description?: string, color?: string }`
+
+**Response:**
+
+error: `{ error: string, cause?: string }`
+
+success: `{ success: "Note Created", note: { id: number, title: string, description?: string, color?: string } }`
