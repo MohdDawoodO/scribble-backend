@@ -1,6 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { db } from '../server/index.js';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { user, notes } from '../server/schema.js';
 
 @Injectable()
@@ -39,13 +43,20 @@ export class NotesService {
     }
 
     if (color) {
+      if (!color.match(/^[0-9a-f]{6}$/)) {
+        throw new BadRequestException({
+          error: 'Invalid color',
+          hint: "Only hex code is allowed. Don't include the hashtag",
+        });
+      }
+
       const [createdNote] = await db
         .insert(notes)
         .values({
           userID,
           title,
           description: description || null,
-          color: color,
+          color: '#' + color,
         })
         .returning();
 
@@ -70,12 +81,7 @@ export class NotesService {
       .returning();
 
     return {
-      note: {
-        id: createdNote.id,
-        title: createdNote.title,
-        description: createdNote.description,
-        color: createdNote.color,
-      },
+      note: createdNote,
       success: 'Note Created!',
     };
   }
@@ -90,7 +96,7 @@ export class NotesService {
     }
 
     const existingNote = await db.query.notes.findFirst({
-      where: eq(notes.id, noteID),
+      where: and(eq(notes.id, noteID), eq(notes.userID, userID)),
     });
 
     if (!existingNote) {
@@ -100,5 +106,53 @@ export class NotesService {
     await db.delete(notes).where(eq(notes.id, noteID));
 
     return { note: existingNote, success: 'Note Deleted' };
+  }
+
+  async editNote({
+    noteID,
+    userID,
+    description,
+    color,
+    title,
+  }: {
+    userID: string;
+    noteID: number;
+    title: string;
+    description: string;
+    color: string;
+  }) {
+    const dbUser = await db.query.user.findFirst({
+      where: eq(user.id, userID),
+    });
+
+    if (!dbUser) {
+      throw new NotFoundException({ error: 'User not found' });
+    }
+
+    const existingNote = await db.query.notes.findFirst({
+      where: and(eq(notes.id, noteID), eq(notes.userID, userID)),
+    });
+
+    if (!existingNote) {
+      throw new NotFoundException({ error: 'Note not found' });
+    }
+
+    if (color && !color.match(/^[0-9a-f]{6}$/)) {
+      throw new BadRequestException({
+        error: 'Invalid color',
+      });
+    }
+
+    const [updatedNote] = await db
+      .update(notes)
+      .set({
+        title: title || existingNote.title,
+        description: description || existingNote.description,
+        color: color ? '#' + color : existingNote.color,
+      })
+      .where(eq(notes.id, noteID))
+      .returning();
+
+    return { note: updatedNote, success: 'Note Updated' };
   }
 }

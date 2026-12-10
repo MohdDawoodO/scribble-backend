@@ -44,9 +44,23 @@
 
 **Response:**
 
-error: `{ error: string, cause?: string }`
+error: `{ error: string, cause?: string }` OR
+`{ error: "Invalid color", hint: "Only hex code is allowed. Don't include the hashtag" }`
 
 success: `{ success: "Note Created", note: { id: number, title: string, description?: string, color?: string } }`
+
+### Edit Note:
+
+**Route:** PATCH `{baseURL}/notes/:id/update`
+
+**Body:** `{ title?: string, description?: string, color?: string }`
+
+**Response:**
+
+error: `{ error: string, cause?: string }` OR
+`{ error: "Invalid color", hint: "Only hex code is allowed. Don't include the hashtag" }`
+
+success: `{ success: "Note Deleted", note: { id: number, title: string, description?: string, color?: string } }`
 
 ### Delete Note:
 
@@ -54,6 +68,6 @@ success: `{ success: "Note Created", note: { id: number, title: string, descript
 
 **Response:**
 
-Error: `{ error: "Nite not found" }`
+error: `{ error: "Note not found" }`
 
-Success: `{ success: "Note Deleted", note: { id: number, title: string, description?: string, color?: string } }`
+success: `{ success: "Note Deleted", note: { id: number, title: string, description?: string, color?: string } }`

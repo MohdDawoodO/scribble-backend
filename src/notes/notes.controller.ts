@@ -5,6 +5,7 @@ import {
   Delete,
   Get,
   Param,
+  Patch,
   Post,
 } from '@nestjs/common';
 import { NotesService } from './notes.service.js';
@@ -50,6 +51,30 @@ export class NotesController {
   ) {
     const response = this.notesService.deleteNote(session.user.id, id);
 
-    return response
+    return response;
+  }
+
+  @Patch(':id/update') updateNote(
+    @Session() session: UserSession,
+    @Param('id') id: number,
+    @Body() notesDto: NotesDto,
+  ) {
+    if (!notesDto) {
+      throw new BadRequestException({
+        error: 'Missing Required Fields',
+      });
+    }
+
+    const { title, description, color } = notesDto;
+
+    const response = this.notesService.editNote({
+      title,
+      description,
+      color,
+      userID: session.user.id,
+      noteID: id,
+    });
+
+    return response;
   }
 }
