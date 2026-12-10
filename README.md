@@ -40,11 +40,17 @@
 
 **Query:** `limit: number`: sets limit for the length of notes.
 
+### Get Specific Note:
+
+**Route:** GET `{baseURL}/notes/:id`
+
+**Response:** `{ note: { id: number, title: string, description: string, color: string }, success: 'Note Found' }`
+
 ### Create Notes:
 
 **Route**: POST `{baseURL}/notes/create`
 
-**Body:** `{ title: string, description?: string, color?: string }`
+**Body:** `{ note: { id: number, title: string, description: string, color: string }, success: "Note Created!" }`
 
 **Response:**
 
@@ -64,7 +70,7 @@ success: `{ success: "Note Created", note: { id: number, title: string, descript
 error: `{ error: string, cause?: string }` OR
 `{ error: "Invalid color", hint: "Only hex code is allowed. Don't include the hashtag" }`
 
-success: `{ success: "Note Deleted", note: { id: number, title: string, description?: string, color?: string } }`
+success: `{ success: "Note Deleted", deletedNoteID: number }`
 
 ### Delete Note:
 
@@ -74,4 +80,4 @@ success: `{ success: "Note Deleted", note: { id: number, title: string, descript
 
 error: `{ error: "Note not found" }`
 
-success: `{ success: "Note Deleted", note: { id: number, title: string, description?: string, color?: string } }`
+success: `{ success: "Note Deleted", note: { id: number, title: string, description: string, color: string } }`

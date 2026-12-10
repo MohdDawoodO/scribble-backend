@@ -80,15 +80,15 @@ export class NotesService {
           description: description || null,
           color: '#' + color,
         })
-        .returning();
+        .returning({
+          id: notes.id,
+          title: notes.title,
+          description: notes.description,
+          color: notes.color,
+        });
 
       return {
-        note: {
-          id: createdNote.id,
-          title: createdNote.title,
-          description: createdNote.description,
-          color: createdNote.color,
-        },
+        note: createdNote,
         success: 'Note Created!',
       };
     }
@@ -100,7 +100,12 @@ export class NotesService {
         title,
         description: description || null,
       })
-      .returning();
+      .returning({
+        id: notes.id,
+        title: notes.title,
+        description: notes.description,
+        color: notes.color,
+      });
 
     return {
       note: createdNote,
@@ -125,9 +130,14 @@ export class NotesService {
       throw new NotFoundException({ error: 'Note not found' });
     }
 
-    await db.delete(notes).where(eq(notes.id, noteID));
+    const [deletedNoteID] = await db
+      .delete(notes)
+      .where(eq(notes.id, noteID))
+      .returning({
+        id: notes.id,
+      });
 
-    return { note: existingNote, success: 'Note Deleted' };
+    return { deletedNoteID: deletedNoteID, success: 'Note Deleted' };
   }
 
   async editNote({
@@ -173,8 +183,34 @@ export class NotesService {
         color: color ? '#' + color : existingNote.color,
       })
       .where(eq(notes.id, noteID))
-      .returning();
+      .returning({
+        id: notes.id,
+        title: notes.title,
+        description: notes.description,
+        color: notes.color,
+      });
 
     return { note: updatedNote, success: 'Note Updated' };
+  }
+
+  async getSpecificNote(userID: string, noteID: number) {
+    const dbUser = await db.query.user.findFirst({
+      where: eq(user.id, userID),
+    });
+
+    if (!dbUser) {
+      throw new NotFoundException({ error: 'User not found' });
+    }
+
+    const existingNote = await db.query.notes.findFirst({
+      where: and(eq(notes.id, noteID), eq(notes.userID, userID)),
+      columns: { userID: false },
+    });
+
+    if (!existingNote) {
+      throw new NotFoundException({ error: 'Note not found' });
+    }
+
+    return { note: existingNote, success: 'Note Found' };
   }
 }

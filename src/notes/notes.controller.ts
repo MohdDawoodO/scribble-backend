@@ -49,16 +49,16 @@ export class NotesController {
     return response;
   }
 
-  @Delete(':id/delete') deleteNote(
+  @Delete(':id/delete') async deleteNote(
     @Session() session: UserSession,
     @Param('id') id: number,
   ) {
-    const response = this.notesService.deleteNote(session.user.id, id);
+    const response = await this.notesService.deleteNote(session.user.id, id);
 
     return response;
   }
 
-  @Patch(':id/update') updateNote(
+  @Patch(':id/update') async updateNote(
     @Session() session: UserSession,
     @Param('id') id: number,
     @Body() notesDto: NotesDto,
@@ -71,7 +71,7 @@ export class NotesController {
 
     const { title, description, color } = notesDto;
 
-    const response = this.notesService.editNote({
+    const response = await this.notesService.editNote({
       title,
       description,
       color,
@@ -80,5 +80,17 @@ export class NotesController {
     });
 
     return response;
+  }
+
+  @Get(':id') async getSpecificNote(
+    @Session() session: UserSession,
+    @Param('id') id: number,
+  ) {
+    const response = await this.notesService.getSpecificNote(
+      session.user.id,
+      id,
+    );
+
+    return response
   }
 }
