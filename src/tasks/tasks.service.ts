@@ -130,4 +130,21 @@ export class TasksService {
 
     return { updatedTask: updatedTask, success: 'Task Updated' };
   }
+
+  async deleteTask(userID: string, taskID: number) {
+    const existingTask = await db.query.tasks.findFirst({
+      where: and(eq(tasks.id, taskID), eq(tasks.userID, userID)),
+    });
+
+    if (!existingTask) {
+      throw new NotFoundException({ error: 'Task not found' });
+    }
+
+    const [deletedTask] = await db
+      .delete(tasks)
+      .where(eq(tasks.id, taskID))
+      .returning();
+
+    return { deletedTaskID: deletedTask.id, success: 'Task Deleted' };
+  }
 }

@@ -108,14 +108,12 @@ export class NotesService {
       throw new NotFoundException({ error: 'Note not found' });
     }
 
-    const [deletedNoteID] = await db
+    const [deletedNote] = await db
       .delete(notes)
       .where(eq(notes.id, noteID))
-      .returning({
-        id: notes.id,
-      });
+      .returning();
 
-    return { deletedNoteID: deletedNoteID, success: 'Note Deleted' };
+    return { deletedNoteID: deletedNote.id, success: 'Note Deleted' };
   }
 
   async editNote({

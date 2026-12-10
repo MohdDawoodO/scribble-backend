@@ -133,3 +133,14 @@ success: `{ success: "Task Updated", updatedTask: { id: number, task: string, co
 error: `{ error: string }`
 
 success: `{ success: "Task Updated", updatedTask: { id: number, task: string, completed: boolean } }`
+
+### Delete Task:
+
+**Route:** DELETE `{baseURL}/tasks/:id/delete`
+
+**Response:**
+
+error: `{ error: "Task not found" }`
+
+success: `{ success: "Task Deleted", deletedTaskID: number }`
+

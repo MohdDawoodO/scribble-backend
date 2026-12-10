@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   Patch,
@@ -68,5 +69,12 @@ export class TasksController {
     @Param('id') id: number,
   ) {
     return await this.tasksService.completeTask(session.user.id, id);
+  }
+
+  @Delete(':id/delete') async deleteTask(
+    @Session() session: UserSession,
+    @Param('id') id: number,
+  ) {
+    return await this.tasksService.deleteTask(session.user.id, id);
   }
 }
