@@ -9,7 +9,7 @@ import { user, notes } from '../server/schema.js';
 
 @Injectable()
 export class NotesService {
-  async getNotes(userID: string) {
+  async getNotes(userID: string, limit: number) {
     const dbUser = await db.query.user.findFirst({
       where: eq(user.id, userID),
     });
@@ -18,8 +18,30 @@ export class NotesService {
       throw new NotFoundException('User not found');
     }
 
+    if (limit) {
+      if (typeof limit !== 'number') {
+        throw new BadRequestException({ error: 'Length must be a number.' });
+      }
+
+      if (limit <= 0) {
+        throw new BadRequestException({ error: 'Length may not be zero.' });
+      }
+
+      const userNotes = await db.query.notes.findMany({
+        where: eq(notes.userID, dbUser.id),
+        columns: { userID: false },
+        limit,
+      });
+
+      return {
+        notes: userNotes || [],
+        length: userNotes.length || 0,
+      };
+    }
+
     const userNotes = await db.query.notes.findMany({
       where: eq(notes.userID, dbUser.id),
+      columns: { userID: false },
     });
 
     return {

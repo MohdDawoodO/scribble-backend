@@ -7,6 +7,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { NotesService } from './notes.service.js';
 import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
@@ -16,8 +17,11 @@ import { NotesDto } from './dto/notes.dto.js';
 export class NotesController {
   constructor(private notesService: NotesService) {}
 
-  @Get() async getNotes(@Session() session: UserSession) {
-    const response = await this.notesService.getNotes(session.user.id);
+  @Get() async getNotes(
+    @Session() session: UserSession,
+    @Query('limit') limit: number,
+  ) {
+    const response = await this.notesService.getNotes(session.user.id, limit);
 
     return response;
   }

@@ -90,6 +90,15 @@ export const notes = pgTable('note', {
   color: text('color').default('#fff0b7').notNull(),
 });
 
+export const tasks = pgTable('task', {
+  id: serial('id').primaryKey(),
+  userID: text('user_id')
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' }),
+  task: text('title').notNull(),
+  completed: boolean('completed').default(false).notNull(),
+});
+
 export const userRelations = relations(user, ({ many }) => ({
   sessions: many(session),
   accounts: many(account),

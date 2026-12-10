@@ -36,6 +36,10 @@
 
 **Route**: GET `{baseURL}/notes`
 
+**Response:**: `{ notes: { id: number, title: string, description: string, color: string }[], length:number }`
+
+**Query:** `limit: number`: sets limit for the length of notes.
+
 ### Create Notes:
 
 **Route**: POST `{baseURL}/notes/create`
