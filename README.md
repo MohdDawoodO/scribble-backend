@@ -4,17 +4,27 @@
 
 **Required Header:** `{ x-api-key: <your api key> }`
 
-## Auth:
+## User:
 
 ### Continue with GitHub:
 
 **Route:** POST `{baseURL}/api/auth/sign-in/social`
 
-**Body:** `{ provider: "github", callbackURL: <frontend homepage url> }`
+**Body:** `{ provider: "github", callbackURL?: <redirect url> }`
 
 ### Sign-out:
 
 **Route:** POST `{baseURL}/api/auth/sign-out`
+
+### Get Session:
+
+**Route:** GET `{baseURL}/user/me`
+
+### Change Name:
+
+**Route:** PATCH `{baseURL}/user/me/change-name`
+
+**Body:** `{ newName: string }`
 
 ## Notes:
 
@@ -22,14 +32,13 @@
 
 **Route**: POST `{baseURL}/notes/create`
 
-**Body:** `{ note: { id: number, title: string - required, description: string - optional, color: string - optional } }`
+**Body:** `{ title: string, description?: string, color?: string }`
 
 **Response:**
 
 error: `{ error: string, cause?: string }` OR
-`{ error: "Invalid color", hint: "Only hex code is allowed. Don't include the hashtag" }`
 
-success: `{ success: "Note Created", note: { id: number, title: string, description?: string, color?: string } }`
+success: `{ success: "Note Created", note: { id: number, title: string, description: string, color: string } }`
 
 ### Get Notes:
 
@@ -37,7 +46,7 @@ success: `{ success: "Note Created", note: { id: number, title: string, descript
 
 **Response:**: `{ notes: { id: number, title: string, description: string, color: string }[], length:number }`
 
-**Query:** `limit: number`: sets limit for the length of notes.
+**Query:** (optional) `limit?: number`: sets limit for the length of notes.
 
 ### Get Specific Note:
 
@@ -54,7 +63,6 @@ success: `{ success: "Note Created", note: { id: number, title: string, descript
 **Response:**
 
 error: `{ error: string, cause?: string }` OR
-`{ error: "Invalid color", hint: "Only hex code is allowed. Don't include the hashtag" }`
 
 success: `{ success: "Note Updated", updatedNote: { id: number, title: string, description: string, color: string } }`
 
@@ -74,7 +82,7 @@ success: `{ success: "Note Deleted", deletedNoteID: number }`
 
 **Route**: POST `{baseURL}/tasks/create`
 
-**Body:** `{ task: { id: number, task: string, completed: boolean } }`
+**Body:** `{ task: string }`
 
 **Response:**
 
