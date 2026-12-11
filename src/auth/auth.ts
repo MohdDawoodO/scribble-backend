@@ -12,5 +12,8 @@ export const auth = betterAuth({
       clientSecret: process.env.GITHUB_CLIENT_SECRET!,
     },
   },
-  trustedOrigins: [],
+  trustedOrigins: [
+    process.env.FRONTEND_DEVELOPMENT_URL!,
+    'https://scribblenotes.vercel.app',
+  ],
 });

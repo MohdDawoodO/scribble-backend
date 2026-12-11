@@ -7,6 +7,8 @@ import { auth } from './auth/auth.js';
 import { UserModule } from './user/user.module.js';
 import { NotesModule } from './notes/notes.module.js';
 import { TasksModule } from './tasks/tasks.module.js';
+import { APP_GUARD } from '@nestjs/core';
+import { ApiGuard } from './auth/api.guard.js';
 
 @Module({
   imports: [
@@ -17,6 +19,6 @@ import { TasksModule } from './tasks/tasks.module.js';
     TasksModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, { provide: APP_GUARD, useClass: ApiGuard }],
 })
 export class AppModule {}

@@ -13,6 +13,7 @@ import {
 import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { TasksService } from './tasks.service.js';
 import { TaskDto } from './dto/task.dto.js';
+import { IsNumber, IsNumberString, IsOptional } from 'class-validator';
 
 @Controller('tasks')
 export class TasksController {
@@ -27,7 +28,7 @@ export class TasksController {
 
   @Get() async getTasks(
     @Session() session: UserSession,
-    @Query('limit', ParseIntPipe) limit: number,
+    @Query('limit', new ParseIntPipe({ optional: true })) limit: number,
   ) {
     return await this.tasksService.getTasks(session.user.id, limit);
   }

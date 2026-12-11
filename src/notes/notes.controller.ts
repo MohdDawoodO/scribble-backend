@@ -36,7 +36,7 @@ export class NotesController {
   @Get()
   async getNotes(
     @Session() session: UserSession,
-    @Query('limit', ParseIntPipe) limit: number,
+    @Query('limit', new ParseIntPipe({ optional: true })) limit: number,
   ) {
     return await this.notesService.getNotes(session.user.id, limit);
   }

@@ -1,12 +1,16 @@
 # API Routes - Scribble Backend
 
+## API Auth:
+
+**Required Header:** `{ x-api-key: <your api key> }`
+
 ## Auth:
 
 ### Continue with GitHub:
 
 **Route:** POST `{baseURL}/api/auth/sign-in/social`
 
-**Body:** `{ provider: "github", callbackURL: frontend homepage url }`
+**Body:** `{ provider: "github", callbackURL: <frontend homepage url> }`
 
 ### Sign-out:
 
