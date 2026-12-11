@@ -10,7 +10,7 @@ import { notes } from '../server/schema.js';
 @Injectable()
 export class NotesService {
   async getNotes(userID: string, limit: number) {
-    if (limit) {
+    if (limit !== undefined) {
       if (typeof limit !== 'number') {
         throw new BadRequestException({ error: 'Length must be a number.' });
       }
@@ -51,13 +51,6 @@ export class NotesService {
     color: string,
   ) {
     if (color) {
-      if (!color.match(/^[0-9a-f]{6}$/)) {
-        throw new BadRequestException({
-          error: 'Invalid color',
-          hint: "Only hex code is allowed. Don't include the hashtag",
-        });
-      }
-
       const [createdNote] = await db
         .insert(notes)
         .values({
@@ -110,7 +103,7 @@ export class NotesService {
 
     const [deletedNote] = await db
       .delete(notes)
-      .where(eq(notes.id, noteID))
+      .where(and(eq(notes.id, noteID), eq(notes.userID, userID)))
       .returning();
 
     return { deletedNoteID: deletedNote.id, success: 'Note Deleted' };
@@ -137,20 +130,15 @@ export class NotesService {
       throw new NotFoundException({ error: 'Note not found' });
     }
 
-    if (color && !color.match(/^[0-9a-f]{6}$/)) {
-      throw new BadRequestException({
-        error: 'Invalid color',
-      });
-    }
-
     const [updatedNote] = await db
       .update(notes)
       .set({
         title: title || existingNote.title,
-        description: description || existingNote.description,
+        description:
+          description != null ? description : existingNote.description,
         color: color ? '#' + color : existingNote.color,
       })
-      .where(eq(notes.id, noteID))
+      .where(and(eq(notes.id, noteID), eq(notes.userID, userID)))
       .returning({
         id: notes.id,
         title: notes.title,

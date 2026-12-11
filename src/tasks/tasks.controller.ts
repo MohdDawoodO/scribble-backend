@@ -5,6 +5,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Query,
@@ -19,12 +20,6 @@ export class TasksController {
 
   @Post('create')
   async createTask(@Body() taskDto: TaskDto, @Session() session: UserSession) {
-    if (!taskDto || !taskDto.task) {
-      throw new BadRequestException({
-        error: 'Missing Required Task',
-      });
-    }
-
     const { task } = taskDto;
 
     return await this.tasksService.createTask(session.user.id, task);
@@ -32,48 +27,42 @@ export class TasksController {
 
   @Get() async getTasks(
     @Session() session: UserSession,
-    @Query('limit') limit: number,
+    @Query('limit', ParseIntPipe) limit: number,
   ) {
     return await this.tasksService.getTasks(session.user.id, limit);
   }
 
   @Get(':id') async getSpecificTask(
     @Session() session: UserSession,
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
   ) {
     return await this.tasksService.getSpecificTask(session.user.id, id);
   }
 
   @Patch(':id/update') async updateTask(
     @Session() session: UserSession,
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
     @Body() updateTaskDto: TaskDto,
   ) {
-    if (!updateTaskDto || !updateTaskDto.task) {
-      throw new BadRequestException({
-        error: 'Missing Required Fields',
-      });
-    }
-
     const { task } = updateTaskDto;
 
     return await this.tasksService.editTask({
       task,
       userID: session.user.id,
-      noteID: id,
+      taskID: id,
     });
   }
 
   @Patch(':id/complete') async completeTask(
     @Session() session: UserSession,
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
   ) {
     return await this.tasksService.completeTask(session.user.id, id);
   }
 
   @Delete(':id/delete') async deleteTask(
     @Session() session: UserSession,
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
   ) {
     return await this.tasksService.deleteTask(session.user.id, id);
   }

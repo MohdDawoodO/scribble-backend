@@ -5,6 +5,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
   Query,
@@ -22,13 +23,6 @@ export class NotesController {
     @Body() notesDto: NotesDto,
     @Session() session: UserSession,
   ) {
-    if (!notesDto || !notesDto.title) {
-      throw new BadRequestException({
-        error: 'Missing Required Field',
-        cause: 'Missing title',
-      });
-    }
-
     const { title, description, color } = notesDto;
 
     return await this.notesService.createNote(
@@ -42,29 +36,23 @@ export class NotesController {
   @Get()
   async getNotes(
     @Session() session: UserSession,
-    @Query('limit') limit: number,
+    @Query('limit', ParseIntPipe) limit: number,
   ) {
     return await this.notesService.getNotes(session.user.id, limit);
   }
 
   @Get(':id') async getSpecificNote(
     @Session() session: UserSession,
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
   ) {
     return await this.notesService.getSpecificNote(session.user.id, id);
   }
 
   @Patch(':id/update') async updateNote(
     @Session() session: UserSession,
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
     @Body() notesDto: NotesDto,
   ) {
-    if (!notesDto) {
-      throw new BadRequestException({
-        error: 'Missing Required Fields',
-      });
-    }
-
     const { title, description, color } = notesDto;
 
     return await this.notesService.editNote({
@@ -78,7 +66,7 @@ export class NotesController {
 
   @Delete(':id/delete') async deleteNote(
     @Session() session: UserSession,
-    @Param('id') id: number,
+    @Param('id', ParseIntPipe) id: number,
   ) {
     return await this.notesService.deleteNote(session.user.id, id);
   }

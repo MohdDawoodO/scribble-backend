@@ -8,8 +8,11 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
-    sendResetPassword: async ({ url }) => {
-      console.log(url);
+    sendResetPassword: async ({ token }) => {
+      const apiRoute =
+        process.env.BETTER_AUTH_URL + '/api/auth/reset-password?token=' + token;
+
+      console.log(apiRoute);
     },
   },
   socialProviders: {
@@ -17,9 +20,5 @@ export const auth = betterAuth({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     },
-  },
-
-  advanced: {
-    disableOriginCheck: true,
   },
 });

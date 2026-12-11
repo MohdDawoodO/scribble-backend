@@ -13,7 +13,6 @@ import { TasksModule } from './tasks/tasks.module.js';
     ConfigModule.forRoot({ envFilePath: '.env.local' }),
     AuthModule.forRoot({ auth }),
     UserModule,
-    AuthModule,
     NotesModule,
     TasksModule,
   ],

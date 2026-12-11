@@ -26,9 +26,13 @@
 
 **Route:** POST `{baseURL}/api/auth/request-password-reset` (email service not yet integrated)
 
+**Body:** `{ email: string }`
+
 ### New Password:
 
 **Route:** Post `{baseURL}/api/auth/reset-password?token={token}`
+
+**Body:** `{ newPassword: string }`
 
 ## Notes:
 
@@ -36,7 +40,7 @@
 
 **Route**: POST `{baseURL}/notes/create`
 
-**Body:** `{ note: { id: number, title: string, description: string, color: string } }`
+**Body:** `{ note: { id: number, title: string - required, description: string - optional, color: string - optional } }`
 
 **Response:**
 

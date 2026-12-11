@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { db } from '../server/index.js';
 import { and, eq } from 'drizzle-orm';
-import { notes, tasks } from '../server/schema.js';
+import { tasks } from '../server/schema.js';
 
 @Injectable()
 export class TasksService {
@@ -18,7 +18,7 @@ export class TasksService {
       })
       .returning({
         id: tasks.id,
-        tasks: tasks.task,
+        task: tasks.task,
       });
 
     return {
@@ -28,7 +28,7 @@ export class TasksService {
   }
 
   async getTasks(userID: string, limit: number) {
-    if (limit) {
+    if (limit !== undefined) {
       if (typeof limit !== 'number') {
         throw new BadRequestException({ error: 'Length must be a number.' });
       }
@@ -76,16 +76,16 @@ export class TasksService {
   }
 
   async editTask({
-    noteID,
+    taskID,
     userID,
     task,
   }: {
     userID: string;
-    noteID: number;
+    taskID: number;
     task: string;
   }) {
     const existingTask = await db.query.tasks.findFirst({
-      where: and(eq(tasks.id, noteID), eq(tasks.userID, userID)),
+      where: and(eq(tasks.id, taskID), eq(tasks.userID, userID)),
     });
 
     if (!existingTask) {
@@ -97,7 +97,7 @@ export class TasksService {
       .set({
         task: task,
       })
-      .where(eq(notes.id, noteID))
+      .where(and(eq(tasks.id, taskID), eq(tasks.userID, userID)))
       .returning({
         id: tasks.id,
         task: tasks.task,
@@ -121,7 +121,7 @@ export class TasksService {
       .set({
         completed: !existingTask.completed,
       })
-      .where(eq(tasks.id, taskID))
+      .where(and(eq(tasks.id, taskID), eq(tasks.userID, userID)))
       .returning({
         id: tasks.id,
         task: tasks.task,
@@ -142,7 +142,7 @@ export class TasksService {
 
     const [deletedTask] = await db
       .delete(tasks)
-      .where(eq(tasks.id, taskID))
+      .where(and(eq(tasks.id, taskID), eq(tasks.userID, userID)))
       .returning();
 
     return { deletedTaskID: deletedTask.id, success: 'Task Deleted' };
