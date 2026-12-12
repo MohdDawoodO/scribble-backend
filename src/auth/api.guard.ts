@@ -8,6 +8,8 @@ export class ApiGuard implements CanActivate {
   ): boolean | Promise<boolean> | Observable<boolean> {
     const request = context.switchToHttp().getRequest();
 
+    console.log();
+
     if (request.url.startsWith('/api/auth')) {
       return true;
     }
