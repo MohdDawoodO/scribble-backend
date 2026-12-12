@@ -1,4 +1,16 @@
-# API Routes - Scribble Backend
+# Scribble Backend
+
+Scribbles is a notes + todo list application which features paper-like UI and 3d effects.
+
+**Roles:**
+
+Frontend: [AbdullahDevHub](https://github.com/AbdullahDevHub)
+
+Backend: [MohdDawoodO](https://github.com/MohdDawoodO)
+
+UI/UX: [MohdDawoodO](https://github.com/MohdDawoodO)
+
+Live URL: [Scribble Notes](https;//scribblenotes.vercel.app) 
 
 ## API Auth:
 
