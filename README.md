@@ -10,7 +10,7 @@ Backend: [MohdDawoodO](https://github.com/MohdDawoodO)
 
 UI/UX: [MohdDawoodO](https://github.com/MohdDawoodO)
 
-Live URL: [Scribble Notes](https;//scribblenotes.vercel.app) 
+Live URL: [Scribble Notes](https://scribblenotes.vercel.app) 
 
 ## API Auth:
 
