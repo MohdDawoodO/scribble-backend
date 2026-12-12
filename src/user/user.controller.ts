@@ -17,13 +17,7 @@ export class UserController {
     return { user: session.user };
   }
 
-  @Get('public')
-  @AllowAnonymous() // Allow anonymous access
-  async getPublic() {
-    return { message: 'Public route' };
-  }
-
-  @Get('optional')
+  @Get('check-auth')
   @OptionalAuth() // Authentication is optional
   async getOptional(@Session() session: UserSession) {
     return { authenticated: !!session };

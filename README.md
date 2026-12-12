@@ -30,11 +30,17 @@ Live URL: [Scribble Notes](https://scribblenotes.vercel.app)
 
 ### Get Session:
 
-**Route:** GET `{baseURL}/user/me`
+**Route:** GET `{baseURL}/users/me`
+
+### Check Authenticated:
+
+**Route:** GET `{baseURL}/users/check-auth`
+
+**Response:** `{ authenticated: boolean }`
 
 ### Change Name:
 
-**Route:** PATCH `{baseURL}/user/me/change-name`
+**Route:** PATCH `{baseURL}/users/me/change-name`
 
 **Body:** `{ newName: string }`
 
@@ -149,4 +155,3 @@ success: `{ success: "Task Updated", updatedTask: { id: number, task: string, co
 error: `{ error: "Task not found" }`
 
 success: `{ success: "Task Deleted", deletedTaskID: number }`
-
