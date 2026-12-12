@@ -18,5 +18,8 @@ export const auth = betterAuth({
   ],
   advanced: {
     cookies: { state: { attributes: { sameSite: 'none', secure: true } } },
+    ipAddress: {
+      ipAddressHeaders: ['true-client-ip', 'cf-connecting-ip'],
+    },
   },
 });
