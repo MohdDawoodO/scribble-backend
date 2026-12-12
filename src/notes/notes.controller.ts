@@ -9,11 +9,14 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { NotesService } from './notes.service.js';
 import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { NotesDto } from './dto/notes.dto.js';
+import { ApiGuard } from '../auth/api.guard.js';
 
+@UseGuards(ApiGuard)
 @Controller('notes')
 export class NotesController {
   constructor(private notesService: NotesService) {}

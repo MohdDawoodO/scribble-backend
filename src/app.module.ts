@@ -19,6 +19,6 @@ import { ApiGuard } from './auth/api.guard.js';
     TasksModule,
   ],
   controllers: [AppController],
-  providers: [AppService, { provide: APP_GUARD, useClass: ApiGuard }],
+  providers: [AppService, { provide: 'AuthGuard', useClass: ApiGuard }],
 })
 export class AppModule {}

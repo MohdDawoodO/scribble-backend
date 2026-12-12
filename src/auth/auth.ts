@@ -16,10 +16,4 @@ export const auth = betterAuth({
     process.env.FRONTEND_DEVELOPMENT_URL!,
     'https://scribblenotes.vercel.app',
   ],
-  advanced: {
-    defaultCookieAttributes: { sameSite: 'none', secure: true, httpOnly: true },
-    ipAddress: {
-      ipAddressHeaders: ['true-client-ip', 'cf-connecting-ip'],
-    },
-  },
 });

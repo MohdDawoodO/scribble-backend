@@ -1,7 +1,6 @@
-import { Body, Controller, Get, Param, Patch } from '@nestjs/common';
+import { Body, Controller, Get, Patch } from '@nestjs/common';
 import {
   Session,
-  AllowAnonymous,
   OptionalAuth,
   type UserSession,
 } from '@thallesp/nestjs-better-auth';

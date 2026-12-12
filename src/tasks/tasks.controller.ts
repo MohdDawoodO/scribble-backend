@@ -9,12 +9,14 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { TasksService } from './tasks.service.js';
 import { TaskDto } from './dto/task.dto.js';
-import { IsNumber, IsNumberString, IsOptional } from 'class-validator';
+import { ApiGuard } from '../auth/api.guard.js';
 
+@UseGuards(ApiGuard)
 @Controller('tasks')
 export class TasksController {
   constructor(private tasksService: TasksService) {}
