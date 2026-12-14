@@ -12,7 +12,6 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { NotesService } from './notes.service.js';
-import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { NotesDto } from './dto/notes.dto.js';
 import { ApiGuard } from '../auth/api.guard.js';
 
@@ -22,14 +21,11 @@ export class NotesController {
   constructor(private notesService: NotesService) {}
 
   @Post('create')
-  async createNote(
-    @Body() notesDto: NotesDto,
-    @Session() session: UserSession,
-  ) {
-    const { title, description, color } = notesDto;
+  async createNote(@Body() notesDto: NotesDto) {
+    const { userID, title, description, color } = notesDto;
 
     return await this.notesService.createNote(
-      session.user.id,
+      userID,
       title,
       description,
       color,
@@ -38,39 +34,44 @@ export class NotesController {
 
   @Get()
   async getNotes(
-    @Session() session: UserSession,
     @Query('limit', new ParseIntPipe({ optional: true })) limit: number,
+    @Query('userID') userID: string,
   ) {
-    return await this.notesService.getNotes(session.user.id, limit);
+    if (!userID) throw new BadRequestException('userID is required');
+
+    return await this.notesService.getNotes(userID, limit);
   }
 
   @Get(':id') async getSpecificNote(
-    @Session() session: UserSession,
     @Param('id', ParseIntPipe) id: number,
+    @Query('userID') userID: string,
   ) {
-    return await this.notesService.getSpecificNote(session.user.id, id);
+    if (!userID) throw new BadRequestException('userID is required');
+
+    return await this.notesService.getSpecificNote(userID, id);
   }
 
   @Patch(':id/update') async updateNote(
-    @Session() session: UserSession,
     @Param('id', ParseIntPipe) id: number,
     @Body() notesDto: NotesDto,
   ) {
-    const { title, description, color } = notesDto;
+    const { userID, title, description, color } = notesDto;
 
     return await this.notesService.editNote({
       title,
       description,
       color,
-      userID: session.user.id,
+      userID,
       noteID: id,
     });
   }
 
   @Delete(':id/delete') async deleteNote(
-    @Session() session: UserSession,
     @Param('id', ParseIntPipe) id: number,
+    @Query('userID') userID: string,
   ) {
-    return await this.notesService.deleteNote(session.user.id, id);
+    if (!userID) throw new BadRequestException('userID is required');
+
+    return await this.notesService.deleteNote(userID, id);
   }
 }

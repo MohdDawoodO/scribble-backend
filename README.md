@@ -4,7 +4,7 @@ Scribbles is a notes + todo list application which features paper-like UI and 3d
 
 **Roles:**
 
-[Frontend](https://github.com/AbdullahDevHub/scribble-frontend): [AbdullahDevHub](https://github.com/AbdullahDevHub)
+[Frontend](https://github.com/AbdullahDevHub/scribbles): [AbdullahDevHub](https://github.com/AbdullahDevHub)
 
 Backend: [MohdDawoodO](https://github.com/MohdDawoodO)
 
@@ -18,31 +18,11 @@ Live URL: [Scribble Notes](https://scribblenotes.vercel.app)
 
 ## User:
 
-### Continue with GitHub:
-
-**Route:** POST `{baseURL}/api/auth/sign-in/social`
-
-**Body:** `{ provider: "github", callbackURL?: <redirect url> }`
-
-### Sign-out:
-
-**Route:** POST `{baseURL}/api/auth/sign-out`
-
-### Get Session:
-
-**Route:** GET `{baseURL}/users/me`
-
-### Check Authenticated:
-
-**Route:** GET `{baseURL}/users/check-auth`
-
-**Response:** `{ authenticated: boolean }`
-
 ### Change Name:
 
 **Route:** PATCH `{baseURL}/users/me/change-name`
 
-**Body:** `{ newName: string }`
+**Body:** `{ newName: string, userID: string }`
 
 ## Notes:
 
@@ -50,7 +30,7 @@ Live URL: [Scribble Notes](https://scribblenotes.vercel.app)
 
 **Route**: POST `{baseURL}/notes/create`
 
-**Body:** `{ title: string, description?: string, color?: string }`
+**Body:** `{ userID: string, title: string, description?: string, color?: string }`
 
 **Response:**
 
@@ -64,11 +44,17 @@ success: `{ success: "Note Created", note: { id: number, title: string, descript
 
 **Response:**: `{ notes: { id: number, title: string, description: string, color: string }[], length:number }`
 
-**Query:** (optional) `limit?: number`: sets limit for the length of notes.
+**Query:**
+
+(required) `userID: string`:
+
+(optional) `limit?: number`: sets limit for the length of notes.
 
 ### Get Specific Note:
 
 **Route:** GET `{baseURL}/notes/:id`
+
+**Query:** (required) `userID: string`:
 
 **Response:** `{ note: { id: number, title: string, description: string, color: string }, success: 'Note Found' }`
 
@@ -76,7 +62,7 @@ success: `{ success: "Note Created", note: { id: number, title: string, descript
 
 **Route:** PATCH `{baseURL}/notes/:id/update`
 
-**Body:** `{ title?: string, description?: string, color?: string }`
+**Body:** `{ userID:string, title?: string, description?: string, color?: string }`
 
 **Response:**
 
@@ -88,6 +74,8 @@ success: `{ success: "Note Updated", updatedNote: { id: number, title: string, d
 
 **Route:** DELETE `{baseURL}/notes/:id/delete`
 
+**Query:** (required) `userID: string`:
+
 **Response:**
 
 error: `{ error: "Note not found" }`
@@ -96,11 +84,11 @@ success: `{ success: "Note Deleted", deletedNoteID: number }`
 
 ## Tasks:
 
-### Create Note:
+### Create Task:
 
 **Route**: POST `{baseURL}/tasks/create`
 
-**Body:** `{ task: string }`
+**Body:** `{ userID: string, task: string }`
 
 **Response:**
 
@@ -114,11 +102,16 @@ success: `{ success: "Task Created", note: { id: number, task: string, completed
 
 **Response:**: `{ tasks: { id: number, task: string, completed: boolean }[], length:number }`
 
-**Query:** `limit: number`: sets limit for the length of tasks.
+**Query:**
+(optional) `limit?: number`: sets limit for the length of tasks.
+
+(required) `userID: string`:
 
 ### Get Specific Task:
 
 **Route:** GET `{baseURL}/tasks/:id`
+
+**Query:** (required) `userID: string`:
 
 **Response:** `{ task: { id: number, task: string, completed: boolean }, success: 'Task Found' }`
 
@@ -126,7 +119,7 @@ success: `{ success: "Task Created", note: { id: number, task: string, completed
 
 **Route:** PATCH `{baseURL}/tasks/:id/update`
 
-**Body:** `{ task: string }`
+**Body:** `{ userID: string, task: string }`
 
 **Response:**
 
@@ -140,6 +133,8 @@ success: `{ success: "Task Updated", updatedTask: { id: number, task: string, co
 
 **Body:** `{ completed: boolean }`
 
+**Query:** (required) `userID: string`:
+
 **Response:**
 
 error: `{ error: string }`
@@ -149,6 +144,8 @@ success: `{ success: "Task Updated", updatedTask: { id: number, task: string, co
 ### Delete Task:
 
 **Route:** DELETE `{baseURL}/tasks/:id/delete`
+
+**Query:** (required) `userID: string`:
 
 **Response:**
 

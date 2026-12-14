@@ -11,7 +11,6 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { TasksService } from './tasks.service.js';
 import { TaskDto } from './dto/task.dto.js';
 import { ApiGuard } from '../auth/api.guard.js';
@@ -22,51 +21,58 @@ export class TasksController {
   constructor(private tasksService: TasksService) {}
 
   @Post('create')
-  async createTask(@Body() taskDto: TaskDto, @Session() session: UserSession) {
-    const { task } = taskDto;
+  async createTask(@Body() taskDto: TaskDto) {
+    const { userID, task } = taskDto;
 
-    return await this.tasksService.createTask(session.user.id, task);
+    return await this.tasksService.createTask(userID, task);
   }
 
   @Get() async getTasks(
-    @Session() session: UserSession,
     @Query('limit', new ParseIntPipe({ optional: true })) limit: number,
+    @Query('userID') userID: string,
   ) {
-    return await this.tasksService.getTasks(session.user.id, limit);
+    if (!userID) throw new BadRequestException('userID is required');
+
+    return await this.tasksService.getTasks(userID, limit);
   }
 
   @Get(':id') async getSpecificTask(
-    @Session() session: UserSession,
     @Param('id', ParseIntPipe) id: number,
+    @Query('userID') userID: string,
   ) {
-    return await this.tasksService.getSpecificTask(session.user.id, id);
+    if (!userID) throw new BadRequestException('userID is required');
+
+    return await this.tasksService.getSpecificTask(userID, id);
   }
 
   @Patch(':id/update') async updateTask(
-    @Session() session: UserSession,
     @Param('id', ParseIntPipe) id: number,
     @Body() updateTaskDto: TaskDto,
   ) {
-    const { task } = updateTaskDto;
+    const { task, userID } = updateTaskDto;
 
     return await this.tasksService.editTask({
       task,
-      userID: session.user.id,
+      userID: userID,
       taskID: id,
     });
   }
 
   @Patch(':id/complete') async completeTask(
-    @Session() session: UserSession,
     @Param('id', ParseIntPipe) id: number,
+    @Query('userID') userID: string,
   ) {
-    return await this.tasksService.completeTask(session.user.id, id);
+    if (!userID) throw new BadRequestException('userID is required');
+
+    return await this.tasksService.completeTask(userID, id);
   }
 
   @Delete(':id/delete') async deleteTask(
-    @Session() session: UserSession,
     @Param('id', ParseIntPipe) id: number,
+    @Query('userID') userID: string,
   ) {
-    return await this.tasksService.deleteTask(session.user.id, id);
+    if (!userID) throw new BadRequestException('userID is required');
+
+    return await this.tasksService.deleteTask(userID, id);
   }
 }

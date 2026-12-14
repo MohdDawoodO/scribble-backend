@@ -1,9 +1,4 @@
-import { Body, Controller, Get, Patch } from '@nestjs/common';
-import {
-  Session,
-  OptionalAuth,
-  type UserSession,
-} from '@thallesp/nestjs-better-auth';
+import { Body, Controller, Patch } from '@nestjs/common';
 import { UserService } from './user.service.js';
 import { ChangeNameDto } from './dto/change-name.dto.js';
 
@@ -11,23 +6,11 @@ import { ChangeNameDto } from './dto/change-name.dto.js';
 export class UserController {
   constructor(private userService: UserService) {}
 
-  @Get('me')
-  async getProfile(@Session() session: UserSession) {
-    return { user: session.user };
-  }
-
-  @Get('check-auth')
-  @OptionalAuth() // Authentication is optional
-  async getOptional(@Session() session: UserSession) {
-    return { authenticated: !!session };
-  }
-
   @Patch('me/change-name') async changeName(
     @Body() changeNameDto: ChangeNameDto,
-    @Session() session: UserSession,
   ) {
-    const { newName } = changeNameDto;
+    const { newName, userID } = changeNameDto;
 
-    return this.userService.changeName(session.user.id, newName);
+    return this.userService.changeName(userID, newName);
   }
 }

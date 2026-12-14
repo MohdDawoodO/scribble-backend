@@ -8,6 +8,10 @@ import {
 } from 'class-validator';
 
 export class NotesDto {
+  @IsNotEmpty({ message: 'userID is required' })
+  @IsString()
+  userID: string;
+
   @IsNotEmpty({ message: 'title is required' })
   @MinLength(3, { message: 'title must be at least 3 characters long.' })
   @IsString()
