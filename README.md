@@ -4,7 +4,7 @@ Scribbles is a notes + todo list application which features paper-like UI and 3d
 
 **Roles:**
 
-[Frontend](https://github.com/AbdullahDevHub/scribbles): [AbdullahDevHub](https://github.com/AbdullahDevHub)
+[Frontend](https://github.com/AbdullahDevHub/scribbles): [AbdullahDevHub](https://github.com/AbdullahDevHub) & [MohdDawoodO](https://github.com/MohdDawoodO)
 
 Backend: [MohdDawoodO](https://github.com/MohdDawoodO)
 
@@ -15,14 +15,6 @@ Live URL: [Scribble Notes](https://scribblenotes.vercel.app)
 ## API Auth:
 
 **Required Header:** `{ x-api-key: <your api key> }`
-
-## User:
-
-### Change Name:
-
-**Route:** PATCH `{baseURL}/users/me/change-name`
-
-**Body:** `{ newName: string, userID: string }`
 
 ## Notes:
 

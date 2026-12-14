@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { UserModule } from './user/user.module.js';
 import { NotesModule } from './notes/notes.module.js';
 import { TasksModule } from './tasks/tasks.module.js';
 import { ApiGuard } from './auth/api.guard.js';
@@ -10,7 +9,6 @@ import { ApiGuard } from './auth/api.guard.js';
 @Module({
   imports: [
     ConfigModule.forRoot({ envFilePath: '.env.local' }),
-    UserModule,
     NotesModule,
     TasksModule,
   ],
