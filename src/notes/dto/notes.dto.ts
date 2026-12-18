@@ -5,6 +5,7 @@ import {
   MaxLength,
   MinLength,
   Matches,
+  IsIn,
 } from 'class-validator';
 
 export class NotesDto {
@@ -19,12 +20,12 @@ export class NotesDto {
 
   @IsOptional()
   @IsString()
-  description: string;
+  description?: string;
 
   @IsOptional()
   @IsString()
-  @MinLength(6, { message: 'color must be at least 6 characters long' })
-  @MaxLength(6, { message: 'color can be no more than 6 characters' })
-  @Matches(/^[0-9a-f]{6}$/, { message: 'color must be a hex code' })
-  color: string;
+  @IsIn(['rose', 'blue', 'green', 'yellow', 'pink'], {
+    message: 'invalid color type',
+  })
+  color?: 'rose' | 'blue' | 'green' | 'yellow' | 'pink';
 }

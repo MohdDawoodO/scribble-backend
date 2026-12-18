@@ -9,6 +9,21 @@ import { notes } from '../server/schema.js';
 
 @Injectable()
 export class NotesService {
+  getColorCode(colorName?: 'yellow' | 'green' | 'rose' | 'pink' | 'blue') {
+    const colors = [
+      { color: 'yellow', code: 'fff0b7' },
+      { color: 'green', code: 'acffb1' },
+      { color: 'rose', code: 'facaca' },
+      { color: 'pink', code: 'ffa2f3' },
+      { color: 'blue', code: 'acf0ff' },
+    ];
+
+    const colorCode =
+      colors.find((color) => color.color === colorName)?.code || colors[0].code;
+
+    return '#' + colorCode;
+  }
+
   async getNotes(userID: string, limit: number) {
     if (limit !== undefined) {
       if (typeof limit !== 'number') {
@@ -47,17 +62,19 @@ export class NotesService {
   async createNote(
     userID: string,
     title: string,
-    description: string,
-    color: string,
+    description?: string,
+    color?: 'yellow' | 'green' | 'rose' | 'pink' | 'blue',
   ) {
     if (color) {
+      const colorCode = this.getColorCode(color);
+
       const [createdNote] = await db
         .insert(notes)
         .values({
           userID,
           title,
           description: description || null,
-          color: '#' + color,
+          color: colorCode,
         })
         .returning({
           id: notes.id,
@@ -118,9 +135,9 @@ export class NotesService {
   }: {
     userID: string;
     noteID: number;
-    title: string;
-    description: string;
-    color: string;
+    title?: string;
+    description?: string;
+    color?: 'yellow' | 'green' | 'rose' | 'pink' | 'blue';
   }) {
     const existingNote = await db.query.notes.findFirst({
       where: and(eq(notes.id, noteID), eq(notes.userID, userID)),
@@ -130,13 +147,15 @@ export class NotesService {
       throw new NotFoundException({ error: 'Note not found' });
     }
 
+    const colorCode = this.getColorCode(color);
+
     const [updatedNote] = await db
       .update(notes)
       .set({
         title: title || existingNote.title,
         description:
           description != null ? description : existingNote.description,
-        color: color ? '#' + color : existingNote.color,
+        color: color ? colorCode : existingNote.color,
       })
       .where(and(eq(notes.id, noteID), eq(notes.userID, userID)))
       .returning({

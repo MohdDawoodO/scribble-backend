@@ -22,7 +22,8 @@ Live URL: [Scribble Notes](https://scribblenotes.vercel.app)
 
 **Route**: POST `{baseURL}/notes/create`
 
-**Body:** `{ userID: string, title: string, description?: string, color?: string }`
+**Body:**
+`{ userID: string, title: string, description?: string, color?: "yellow" | "red" | "blue" | "greed" | "yellow" }`
 
 **Response:**
 
